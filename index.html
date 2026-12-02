@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIAN // DHT11 Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="page">
+
+  <header class="topbar">
+    <div>
+      <span class="system-label">DHT11 MONITORING SYSTEM</span>
+      <h1><span>//</span>GIAN ARVEX CERBAS</h1>
+      <p class="subtitle">Temperature &amp; Humidity Monitoring</p>
+    </div>
+
+    <div class="live-indicator">
+      <span id="statusDot"></span>
+      <span id="statusText">CONNECTING</span>
+    </div>
+  </header>
+
+  <section class="current-section">
+    <div class="sensor-card">
+      <div class="sensor-label">TEMPERATURE</div>
+      <div id="currentTemperature" class="sensor-value">-- °C</div>
+      <div class="sensor-description">DHT11 TEMPERATURE</div>
+    </div>
+
+    <div class="sensor-card">
+      <div class="sensor-label">HUMIDITY</div>
+      <div id="currentHumidity" class="sensor-value">-- %</div>
+      <div class="sensor-description">DHT11 HUMIDITY</div>
+    </div>
+  </section>
+
+  <div class="dashboard-layout">
+
+    <div class="main-column">
+
+      <section class="data-section">
+        <div class="section-heading">
+          <div>
+            <span class="small-label">REALTIME SENSOR DATA</span>
+            <h2>Sensor Graph</h2>
+          </div>
+          <div class="date-control">
+            <label for="historyDate">SELECT DATE</label>
+            <select id="historyDate">
+              <option value="">LOADING...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </section>
+
+      <section class="data-section history-section">
+        <div class="section-heading">
+          <div>
+            <span class="small-label">FIREBASE REALTIME DATABASE</span>
+            <h2>Sensor History</h2>
+          </div>
+
+          <button id="toggleHistory" type="button">SHOW HISTORY</button>
+        </div>
+
+        <div id="historyContent" class="hidden">
+          <div class="history-controls">
+            <div class="record-counter">
+              <span>SELECTED DATE RECORDS</span>
+              <strong id="recordCount">0</strong>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>TIME</th>
+                  <th>TEMPERATURE</th>
+                  <th>HUMIDITY</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr class="empty-row">
+                  <td colspan="3">NO SENSOR DATA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    
+
+    <aside class="relay-panel">
+      <div class="section-heading relay-heading">
+        <div>
+          <span class="small-label">HARDWARE CONTROL</span>
+          <h2>Relay Control</h2>
+        </div>
+      </div>
+
+      <div class="relay-item">
+        <div>
+          <div class="relay-name">RELAY 1</div>
+          <div class="relay-description">GPIO 26</div>
+        </div>
+        <span id="relay1Status" class="relay-status">OFF</span>
+        <button id="relay1Button" class="relay-button" type="button">TURN ON</button>
+      </div>
+
+      <div class="relay-item">
+        <div>
+          <div class="relay-name">RELAY 2</div>
+          <div class="relay-description">GPIO 27</div>
+        </div>
+        <span id="relay2Status" class="relay-status">OFF</span>
+        <button id="relay2Button" class="relay-button" type="button">TURN ON</button>
+      </div>
+
+      <div class="relay-note">
+        Relay controls operate through Firebase Realtime Database.
+        Control your ESP32 remotely from any device.
+      </div>
+
+  <section class="summary-section">
+    <div>
+      <span class="small-label">FIREBASE DATABASE</span>
+      <h2>Total Sensor Records</h2>
+    </div>
+    <strong id="totalRecordCount">0</strong>
+  </section>
+
+  <footer>
+    <span>GIAN // DHT11 MONITOR</span>
+    <span>REALTIME DATABASE</span>
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
